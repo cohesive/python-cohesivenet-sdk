@@ -157,10 +157,9 @@ class Serializer(object):
             content_filename = re.search(
                 r'filename=[\'"]?([^\'"\s]+)[\'"]?', content_disposition
             ).group(1)
+            content_filename = os.path.basename(content_filename.replace("\\", "/"))
 
-            if (
-                content_filename != "yourfilename"
-            ):  # API returns this by default, which is annoying.
+            if content_filename and content_filename not in (".", "..", "yourfilename"): 
                 filename = content_filename
 
         path = os.path.join(os.path.dirname(path), filename)
